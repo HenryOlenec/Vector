@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "windows": "node .github/hooks/check-deploy.js",
+        "command": "node .github/hooks/check-deploy.js",
+        "timeout": 10
+      }
+    ]
+  }
+}

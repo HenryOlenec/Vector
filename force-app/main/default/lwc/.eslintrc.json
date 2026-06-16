@@ -1,0 +1,29 @@
+{
+	"parser": "@babel/eslint-parser",
+	"parserOptions": {
+		"requireConfigFile": false,
+		"babelOptions": {
+			"parserOpts": {
+				"plugins": ["classProperties", "jsx", ["decorators", { "decoratorsBeforeExport": false }]]
+			}
+		}
+	},
+
+	"plugins": ["@lwc/eslint-plugin-lwc"],
+	"extends": [
+		"eslint:recommended",
+		"@salesforce/eslint-config-lwc/recommended",
+		"@locker/eslint-config-locker"
+	],
+	"overrides": [
+		{
+			"files": ["*.test.js"],
+			"rules": {
+				"@lwc/lwc/no-unexpected-wire-adapter-usages": "off"
+			},
+			"env": {
+				"node": true
+			}
+		}
+	]
+}

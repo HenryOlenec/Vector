@@ -1,0 +1,48 @@
+export function normalizeString(value, config = {}) {
+	const { fallbackValue = '', validValues, toLowerCase = true } = config;
+	let normalized = (typeof value === 'string' && value.trim()) || '';
+	normalized = toLowerCase ? normalized.toLowerCase() : normalized;
+	if (validValues && validValues.indexOf(normalized) === -1) {
+		normalized = fallbackValue;
+	}
+	return normalized;
+}
+
+export function normalizeBoolean(value) {
+	return typeof value === 'string' || !!value;
+}
+
+export function normalizeArray(value) {
+	if (Array.isArray(value)) {
+		return value;
+	}
+	return [];
+}
+
+export function normalizeAriaAttribute(value) {
+	let arias = Array.isArray(value) ? value : [value];
+	arias = arias
+		.map((ariaValue) => {
+			if (typeof ariaValue === 'string') {
+				return ariaValue.replace(/\s+/g, ' ').trim();
+			}
+			return '';
+		})
+		.filter((ariaValue) => !!ariaValue);
+
+	return arias.length > 0 ? arias.join(' ') : null;
+}
+
+export const VARIANT = {
+	STANDARD: 'standard',
+	LABEL_HIDDEN: 'label-hidden',
+	LABEL_STACKED: 'label-stacked',
+	LABEL_INLINE: 'label-inline'
+};
+
+export function normalizeVariant(value) {
+	return normalizeString(value, {
+		fallbackValue: VARIANT.STANDARD,
+		validValues: [VARIANT.STANDARD, VARIANT.LABEL_HIDDEN, VARIANT.LABEL_STACKED, VARIANT.LABEL_INLINE]
+	});
+}
